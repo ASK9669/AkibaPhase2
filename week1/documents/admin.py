@@ -33,8 +33,29 @@ class DocumentTagInline(admin.TabularInline):
 
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
-    list_display = ("title", "user", "category", "created_at", "updated_at")
-    list_filter = ("category", "created_at")
-    search_fields = ("title", "content", "user__email")
+    list_display = (
+        "title",
+        "user",
+        "category",
+        "display_tags",
+        "created_at",
+        "updated_at",
+    )
+    list_filter = ("category", "tags", "created_at")
+    search_fields = (
+        "title",
+        "content",
+        "user__fname",
+        "user__lname",
+        "user__email",
+        "category__name",
+        "tags__name",
+    )
+    ordering = ("-created_at", "-pk")
+    date_hierarchy = "created_at"
     autocomplete_fields = ("user", "category")
     inlines = [DocumentTagInline]
+
+    @admin.display(description="Tags")
+    def display_tags(self, obj):
+        return ", ".join(obj.tags.values_list("name", flat=True)) or "—"
