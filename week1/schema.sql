@@ -30,12 +30,14 @@ CREATE TABLE documents (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     content TEXT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'draft',
     user_id INTEGER NOT NULL,
     category_id INTEGER NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CHECK (LENGTH(TRIM(title)) > 0),
+    CHECK (status IN ('draft', 'review', 'published', 'archived')),
 
     FOREIGN KEY (user_id)
         REFERENCES users(id),

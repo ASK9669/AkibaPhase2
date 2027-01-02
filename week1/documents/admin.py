@@ -37,11 +37,12 @@ class DocumentAdmin(admin.ModelAdmin):
         "title",
         "user",
         "category",
+        "status",
         "display_tags",
         "created_at",
         "updated_at",
     )
-    list_filter = ("category", "tags", "created_at")
+    list_filter = ("status", "category", "tags", "created_at")
     search_fields = (
         "title",
         "content",

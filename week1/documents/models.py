@@ -48,8 +48,17 @@ class Tag(models.Model):
 
 
 class Document(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        REVIEW = "review", "In review"
+        PUBLISHED = "published", "Published"
+        ARCHIVED = "archived", "Archived"
+
     title = models.CharField(max_length=255)
     content = models.TextField()
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.DRAFT
+    )
     user = models.ForeignKey(User, on_delete=models.PROTECT, related_name="documents")
     category = models.ForeignKey(
         Category, on_delete=models.PROTECT, related_name="documents"
